@@ -1,0 +1,534 @@
+<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>能階圖解｜原子與分子光譜</title>
+<meta name="description" content="可操作的單重態與三重態、共振光譜、原子吸收與發射、分子螢光與磷光能階圖。">
+<style>
+:root{--background:#fff;--foreground:#18344a;--muted-foreground:#516b7a;--viz-series-1:#2462dd;--viz-series-2:#e86900;--viz-series-5:#9640c6;--viz-series-6:#009a72;--teal:#00685e;--edge:#d4e2e5}*{box-sizing:border-box}body{margin:0;background:#f4f8f8;color:var(--foreground);font:16px/1.7 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}
+a{color:var(--teal);font-weight:600;text-underline-offset:4px}header{background:#102e40;color:white}main,header div{max-width:1110px;margin:auto;padding:20px 32px}header div{display:flex;justify-content:space-between;align-items:center;padding-block:15px}header a{color:#cff7ed;text-decoration:none;font-size:15px}h1,h2,h3,p{margin:0}h1{font-size:23px;letter-spacing:1px}h2,h3{font-size:21px;line-height:1.5}.tabs,.viz-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tabs{margin:2px 0 18px}.tabs a,button,.download{border:1px solid var(--edge);font:inherit;font-size:15px;line-height:1.5;color:var(--foreground);background:white;border-radius:8px;padding:8px 13px;text-decoration:none;cursor:pointer}
+.tabs a.active,button[aria-pressed=true]{background:#d9f1e8;color:#005a51;font-weight:650;border-color:#8bc3ae}.tabs a.active,.btn-primary{background:var(--teal);color:#fff;border-color:var(--teal)}.tabs a:hover,button:hover,.download:hover{border-color:var(--teal)}
+.card{background:white;border:1px solid var(--edge);padding:20px 24px;border-radius:15px;box-shadow:0 3px 15px #132e4405}.text-muted,.fine,footer{color:var(--muted-foreground);font-size:14px}.viz-row,.sr-only,.caption{padding:10px 15px;margin:10px 0;background:#eaf5f3;color:#1a504a;display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;border-radius:8px}
+.note{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:13px;margin:15px 0}.note>div{padding:16px 18px;background:white;border:1px solid var(--edge);border-radius:12px}.note b{display:block;color:#00685e;margin-bottom:6px;font-size:17px}video{width:100%;max-height:54vh;display:block;margin:0 auto 14px;background:#fbfaf6}.bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0}.download{color:var(--teal);font-weight:600}.viz-controls{margin-top:14px}footer{border-top:1px solid var(--edge);padding:16px 0 30px}button:focus-visible,a:focus-visible{outline:3px solid #d7823f}svg{display:block;width:100%;max-width:880px;margin:10px auto}svg text{fill:var(--foreground);font-size:19px;font-weight:500}svg .h{font-size:23px;font-weight:700}svg .blue{fill:#205cc3}svg .green{fill:#007b60}svg .heat{fill:#b84d12}.axis{stroke:#18344a;stroke-width:3}.route{fill:none;stroke-width:4;stroke-linecap:round}.svgwrap{overflow:auto}.tabs a{flex:1;white-space:nowrap;text-align:center}section[hidden]{display:none}
+@media(max-width:730px){main,header div{padding:13px 12px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}.tabs a,button,.download{padding:8px;font-size:14px}h1{font-size:20px}.card{padding:15px 12px}h2,h3{font-size:19px}.note{gap:9px}.note>div{padding:13px 15px}.viz-row,.sr-only,.caption{padding:9px 10px;font-size:15px;gap:2px 15px}.svgwrap svg{min-width:640px}.svgwrap{margin-right:-12px}.fine{font-size:13px}.viz-controls{gap:6px}}@media(min-width:731px){.hint{display:none}}
+</style>
+<body>
+<header><div><h1>光譜能階圖解</h1><a href="../index.html">← 儀器分析動圖</a></div></header>
+<main>
+<nav class="tabs" aria-label="選擇能階圖"><a href="#spin">單重態與三重態</a><a href="#resonance">共振譜線</a><a href="#atomic">AAS・AES・AFS</a><a href="#jablonski">Jablonski 圖</a></nav>
+<section id="spin">
+<div class="card"><video playsinline controls loop muted preload="metadata" src="spin.mp4" aria-label="鎂原子從單重基態到不同的激發態"></video>
+<div class="viz-controls" id="states"><button data-time="0.8">單重基態</button><button data-time="5.6">單重激發態</button><button data-time="10.4">三重激發態</button><button data-time="15">自旋投影</button><button data-time="19.8">能量差</button></div>
+<p class="fine" style="margin-top:10px">點選狀態可停格比較。左圖是軌域的佔據情形，右圖是整個原子的能量。</p></div>
+<div class="note"><div><b>單重基態　3s²</b>鎂（Mg）的兩個價電子佔據同一個 3s 軌域，依泡利不相容原理，自旋投影相反。總自旋 S = 0，多重度 2S + 1 = 1。</div>
+<div><b>單重激發態　3s3p</b>吸收光子後，一個電子移到 3p。兩電子可組成總自旋仍為 0 的單重態。反向箭頭只是示意，真正的單重態是兩種自旋排列的量子疊加。</div>
+<div><b>三重激發態　3s3p</b>電子組態相同時，總自旋也可為 1，對應三種投影。圖中兩支向上箭頭代表其中一種。鎂的這組三重態能量較低，從單重基態直接以電偶極吸光進入三重態受自旋選擇定則限制。</div></div>
+<div class="bottom"><a href="#resonance">接著看原子如何吸光、放光 →</a><a class="download" href="spin.gif" download>下載鎂原子 GIF</a></div>
+</section>
+<section id="resonance" hidden>
+<div class="card"><h2>同樣吸收 377.6 nm，為什麼放出的光不同？</h2><p class="fine">以鉈（Tl）為例。能量由下往上增加，藍色代表吸光，綠色代表放光，橘色代表非輻射去活化。</p>
+<div class="viz-controls" id="rctrl"><button class="btn-primary" id="run">暫停</button><button data-branch="0" aria-pressed="true">共振放光</button><button data-branch="1" aria-pressed="false">非共振放光</button><button id="next">下一步 →</button></div>
+<div class="svgwrap"><svg viewBox="0 0 870 384" role="img" aria-label="鉈原子吸收與放光的能階變化">
+<defs><marker id="up" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path fill="#205cc3" d="M0 0L6 3L0 6Z"/></marker>
+<marker id="down" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path fill="#007b60" d="M0 0L6 3L0 6Z"/></marker>
+<marker id="heat" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path fill="#b84d12" d="M0 0L6 3L0 6Z"/></marker></defs>
+<path d="M122 48H574 M122 334H574 M335 250H574" fill="none" class="axis"/>
+<text x="20" y="54">7²S₁/₂</text><text x="20" y="340">6²P₁/₂</text><text x="220" y="257">6²P₃/₂</text><text x="120" y="366">基態 E₀</text>
+<g id="abs"><path d="M151 328V53" class="route" stroke="#205cc3" marker-end="url(#up)"/><text x="172" y="136" class="blue">吸光</text><text x="172" y="163" class="blue">377.6 nm</text></g>
+<g id="res"><path d="M395 54V329" class="route" stroke="#007b60" marker-end="url(#down)"/><text x="419" y="137" class="green">放光</text><text x="419" y="164" class="green">377.6 nm</text></g>
+<g id="non"><path d="M395 54V245" class="route" stroke="#007b60" marker-end="url(#down)"/><text x="419" y="137" class="green">放光</text><text x="419" y="164" class="green">535.0 nm</text></g>
+<g id="nr"><path d="M480 255q-22 9 0 18t0 18t0 18v20" class="route" stroke="#b84d12" marker-end="url(#heat)"/><text x="498" y="302" class="heat">碰撞</text></g>
+<circle id="exc" r="9" fill="#205cc3" stroke="#fff" stroke-width="2"/>
+<rect x="599" y="35" width="254" height="310" rx="15" fill="#f1f6f7"/><text x="623" y="81" class="h">能量收支</text>
+<text x="623" y="125" class="blue">吸收　3.283 eV</text><rect x="623" y="138" width="203" height="14" fill="#205cc3" rx="4"/>
+<text x="623" y="202" class="green" id="out">放光　3.283 eV</text><rect id="bar" x="623" y="215" width="203" height="14" fill="#007b60" rx="4"/>
+<text x="623" y="276" class="heat" id="loss">非輻射　0 eV</text><rect id="waste" x="623" y="289" height="14" width="0" fill="#b84d12" rx="4"/>
+</svg></div>
+<p class="hint fine">可左右滑動檢視完整能階圖。</p><div class="caption"><strong id="phase"></strong><span id="story"></span></div></div>
+<div class="note"><div><b>共振譜線怎麼認？</b>看躍遷有沒有直接連接原子基態。圖中 377.6 nm 的特徵線連接基態與 7²S₁/₂。同一躍遷反向放光時，光子的能量與先前吸收的相同。</div><div><b>535.0 nm 為何比較長？</b>先落到較低的激發態 6²P₃/₂，放出的光子只帶走部分能量。依 E = hc/λ，光子能量越小，波長就越長。圖示的剩餘能量經碰撞轉移到周圍。</div></div>
+<div class="bottom"><a href="#atomic">比較三種原子光譜法 →</a><a href="../index.html#06-01">看原子螢光儀器</a></div></section>
+<section id="atomic" hidden><div class="card"><div id="tl-spectra-forms">
+  <h3>鉈原子（Tl）的三種光譜量測</h3>
+  <div class="text-small text-muted" style="margin:4px 0 10px">向上能量增加　 ·　E₀ 為基態能量　 ·　g₀ 為基態統計權重</div>
+  <div class="viz-controls">
+    <button class="btn btn-primary" type="button" data-action="motion">暫停</button>
+    <button class="btn" type="button" data-route="0" aria-pressed="true">共振 377.6 nm</button>
+    <button class="btn" type="button" data-route="1" aria-pressed="false">非共振 535.0 nm</button>
+  </div>
+  <canvas role="img" aria-label="鉈原子的能階圖，並列吸收、發射與螢光三種方法。" style="display:block;width:100%;margin:8px 0"></canvas>
+  <p class="fine">點選波長可固定路徑，再點一次恢復交替播放。</p><div class="sr-only" role="status" aria-live="polite"></div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById("tl-spectra-forms");
+  const canvas = root.querySelector("canvas");
+  const motion = root.querySelector("[data-action]");
+  const routes = [...root.querySelectorAll("[data-route]")];
+  const live = root.querySelector("[role=status]");
+  const seconds = 8;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let run = !reduced, route = 0, elapsed = reduced ? 7.1 : 0, stamp = performance.now(), locked = false;
+  let width = 0, stacked = false, height = 0, dpr = 1, colors;
+  const ctx = canvas.getContext("2d");
+  function theme(){
+    const s=getComputedStyle(root);
+    const c=(n,fallback)=>s.getPropertyValue(n).trim() || fallback;
+    const ink=c("--foreground",s.color), bg=c("--background",getComputedStyle(document.body).backgroundColor);
+    const tmp=document.createElement("span");
+    root.appendChild(tmp);
+    function resolve(v){tmp.style.color=v;return getComputedStyle(tmp).color}
+    const out={ink:resolve(ink), paper:resolve(bg), muted:resolve(c("--muted-foreground",ink)),
+      line:resolve("color-mix(in srgb,var(--foreground) 19%,var(--background))"),
+      blue:resolve("color-mix(in srgb,var(--viz-series-1,var(--blue)) 70%,var(--foreground))"),
+      green:resolve("color-mix(in srgb,var(--viz-series-6,var(--green)) 63%,var(--foreground))"),
+      heat:resolve("color-mix(in srgb,var(--viz-series-2,var(--orange)) 68%,var(--foreground))")};
+    tmp.remove();
+    return out;
+  }
+  function panel(c,x,y,w,h,i,branch,t,C,flat=false){
+    c.save();
+    c.translate(x,y);
+    const f=Math.min(h<410?1:1.22,Math.max(.90,w/252));
+    const bottom=h-111, top=94, mid=bottom-(bottom-top)*7792.7/26477.5;
+    const left=13,right=w-13, half=w*.5, ua=w*.119, da=w*.881;
+    const {ink,paper,blue,green,heat,muted,line}=C;
+    const rise=i===1?heat:blue;
+    const emitted=branch?"535.0":"377.6";
+    const clamp=v=>Math.min(1,Math.max(0,v));
+    const ramp=(a,b)=>clamp((t-a)/(b-a));
+    function txt(s,x0,y0,size,color=ink,weight=500,align="center",limit=w-14){
+      c.font=weight+" "+size+'px "Helvetica Neue", Arial, "PingFang TC", "Heiti TC", sans-serif';
+      c.textAlign=align;c.textBaseline="middle";c.fillStyle=color;
+      c.fillText(s,x0,y0,limit);
+    }
+    function path(coords,color,lw=1,dash=[]){
+      c.beginPath();coords.forEach(([a,b],j)=>j===0?c.moveTo(a,b):c.lineTo(a,b));
+      c.lineWidth=lw;c.lineCap="round";c.lineJoin="round";c.strokeStyle=color;c.setLineDash(dash);c.stroke();c.setLineDash([]);
+    }
+    function disc(a,b,r,color,alpha=1){c.save();c.globalAlpha=alpha;c.fillStyle=color;c.beginPath();c.arc(a,b,r,0,2*Math.PI);c.fill();c.restore()}
+    function edge(a,b,from,to,color,sw=2){path([[a,from],[b,to]],color,sw)}
+    function arrow(cx,from,to,color,frac,shape){
+      const sign=Math.sign(to-from),n=Math.ceil(Math.abs(to-from));
+      const at=p=>[cx+(shape===2 ? 3.7*Math.sin(p*6*Math.PI) : 0),from+(to-from)*p];
+      function stroke(end,alpha,sw){
+        c.save();c.globalAlpha=alpha;
+        const len=Math.max(1,Math.ceil(n*end)), pts=[];
+        for(let j=0;j<=len;j++)pts.push(at(j*end/len));
+        path(pts,color,sw,shape===1?[6,5]:[]);
+        if(end===1){
+          c.beginPath();c.moveTo(cx,to+sign*7);c.lineTo(cx-5.6,to-sign*4);
+          c.lineTo(cx+5.6,to-sign*4);c.closePath();c.fillStyle=color;c.fill();
+        }
+        c.restore();
+      }
+      stroke(1,frac===1?1:.29,frac===1?2.8:2.15);
+      if(frac>0 && frac<1){
+        stroke(frac,1,3);
+        const [mx,my]=at(frac);disc(mx,my,10.5,color,.16);disc(mx,my,4.5,color);
+      }
+    }
+    function light(a,b,cy,color,amp=4,k=3){
+      const pts=[];
+      for(let j=0;j<=90;j++){
+        const p=j/90;
+        pts.push([a+(b-a)*p,cy+amp*Math.sin(2*Math.PI*(k*p-t*1.25))*Math.sin(Math.PI*p)**.35]);
+      }
+      path(pts,color,1.7);path([[b-4,cy-3.5],[b,cy],[b-4,cy+3.5]],color,1.45);
+    }
+    function flame(cx,cy){
+      c.save();c.translate(cx,cy);c.fillStyle=heat;
+      c.beginPath();c.moveTo(-2,-10);c.bezierCurveTo(5,-6,2,-1,6,-5);
+      c.bezierCurveTo(12,4,6,9,0,9);c.bezierCurveTo(-8,9,-10,2,-5,-3);
+      c.quadraticCurveTo(-5,0,-3,0);c.quadraticCurveTo(0,-5,-2,-10);c.fill();
+      c.fillStyle=paper;c.beginPath();c.moveTo(0,0);c.bezierCurveTo(4,4,4,8,0,8);
+      c.bezierCurveTo(-4,8,-3,4,0,0);c.fill();c.restore();
+    }
+    const up=flat?1:ramp(.65,2.6),down=flat?1:ramp(3.15,branch?4.8:5.45),relax=flat?1:ramp(5.35,6.45);
+    const main=15.5*f, sub=13*f;
+    const title=["AAS  原子吸收","AES  原子發射","AFS  原子螢光"][i];
+    txt(title,half,16,18*f,ink,600);
+    if(i===1){
+      flame(half-49*f,45);txt("火焰或電漿",half+12*f,45,14*f,heat,600);
+    } else {
+      light(half-53*f,half-24*f,45,blue,3,2);
+      txt("外加光源",half+16*f,45,14*f,blue,600);
+    }
+    txt("E₂ 激發態",left,top-15,main,ink,600,"left",w*.39);
+    txt("7s ²S₁⁄₂   g₂ = 2",right,top-15,sub,ink,500,"right",w*.47);
+    edge(left,right,top,top,ink,2.05);
+    const firstY=top+(mid-top)*.32;
+    const xu=i===0?w*.26:ua, tu=i===0?w*.59:w*.307, td=w*.693;
+    arrow(xu,bottom-3,top+10,rise,up,i===1?1:0);
+    txt(i===1?"碰撞激發":"吸光",tu,firstY,main,rise,600,"center",w*.33);
+    txt(i===1?"熱能":"377.6 nm",tu,firstY+23,sub,rise,500,"center",w*.345);
+    txt("3.283 eV",tu,firstY+43,sub,rise,500,"center",w*.345);
+    if(i!==0){
+      arrow(da,top+3,(branch?mid:bottom)-10,green,down,0);
+      txt(i===1?"發射光":"螢光",td,firstY,main,green,600,"center",w*.32);
+      txt(emitted+" nm",td,firstY+23,sub,green,500,"center",w*.345);
+      txt(branch?"2.317 eV":"3.283 eV",td,firstY+43,sub,green,500,"center",w*.345);
+    }
+    const mx=i===0?w*.61:half;
+    const a=i===0?w*.355:w*.197,b=branch&&i!==0?right:(i===0?right:w*.803);
+    const mc=branch&&i!==0?ink:muted;
+    edge(a,b,mid,mid,mc,branch&&i!==0?2:1.45);
+    txt("E₁ 中間激發態",mx,mid-14,14*f,mc,500,"center",w*.55);
+    txt("6p ²P°₃⁄₂   g₁ = 4",mx,mid+14,sub,mc,500,"center",w*.55);
+    if(branch && i!==0){
+      arrow(da,mid+3,bottom-10,heat,relax,2);
+      txt("碰撞散熱 0.966 eV",half,mid+(bottom-mid)*.66,13*f,heat,600,"center",w*.61);
+    }
+    edge(left,right,bottom,bottom,ink,2.65);
+    txt("E₀ 基態",left,bottom+18,main,ink,600,"left",w*.35);
+    txt("6p ²P°₁⁄₂   g₀ = 2",right,bottom+18,sub,ink,500,"right",w*.55);
+    if(!flat){
+      const pul=.55+.3*Math.cos(t*3.2);
+      let cx=xu,cy=bottom,cl=rise,mark=true;
+      if(up>0 && up<1)mark=false;
+      if(up===1){
+        cy=top;
+        if(i===0){mark=t<3.1}
+        else if(down===0){cx=half;cl=green}
+        else if(down<1){mark=false}
+        else{
+          cx=da;cl=green;cy=branch?mid:bottom;
+          if(branch&&relax>0){cl=heat;mark=relax===1;cy=bottom}
+        }
+      }
+      if(mark){disc(cx,cy,9+pul*3,cl,.18);disc(cx,cy,5,cl)}
+    }
+    const row=bottom+56;
+    const detected=i===0?blue:green;
+    const det=i===0?"量測吸光度":(i===1?"量測發射光強度":"量測螢光強度");
+    txt(det,half,row,main,detected,600);
+    const detail=i===0?"比較入射光與透射光":(i===1?"熱激發後放光":(branch?"非共振螢光":"共振螢光"));
+    txt(detail,half,row+25,sub,ink,500);
+    c.restore();
+  }
+  function layout(){
+    width=Math.round(canvas.getBoundingClientRect().width);
+    if(!width)return;
+    colors=theme();stacked=width<627;
+    height=stacked?403:Math.round(Math.min(493,420+(width-630)*.22));
+    dpr=Math.max(1,Math.min(3,window.devicePixelRatio||1));
+    const total=stacked?height*3:height;
+    canvas.style.height=total+"px";
+    canvas.width=Math.round(width*dpr);canvas.height=Math.round(total*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    draw();
+  }
+  function draw(){
+    if(!width||!colors)return;
+    const w=stacked?width:width/3;
+    ctx.clearRect(0,0,width,height*3);
+    for(let j=0;j<3;j++){
+      const x=stacked?0:w*j,y=stacked?height*j:0;
+      if(j){ctx.fillStyle=colors.line;if(stacked)ctx.fillRect(6,y-3,w-12,1);else ctx.fillRect(x,4,1,height-18)}
+      panel(ctx,x,y,w,height,j,route,elapsed,colors);
+    }
+  }
+  function status(){
+    motion.textContent=run?"暫停":"播放";
+    routes.forEach((b,j)=>b.setAttribute("aria-pressed",String(route===j)));
+    const info=route===0?"377.6 nm 共振放光，從激發態直接回到基態。":"535.0 nm 非共振放光，到中間激發態後以碰撞散熱回到基態。";
+    live.textContent=info;
+    canvas.setAttribute("aria-label","三欄均從基態 E₀ 出發。AAS 吸收 377.6 nm 光，測透射光的減弱。AES 以熱碰撞激發，AFS 以 377.6 nm 光激發，兩者本輪顯示"+info);
+  }
+  function persist(){}
+  function restore(s){
+    const v=s?.privateContent;
+    if(v&&(v.route===0||v.route===1)&&typeof v.run==="boolean"){
+      run=v.run;route=v.route;locked=!!v.locked;elapsed=Number.isFinite(v.elapsed)&&v.elapsed>=0&&v.elapsed<seconds?v.elapsed:0;
+    }
+    stamp=performance.now();status();draw();
+  }
+  routes.forEach((b,j)=>b.addEventListener("click",()=>{
+    locked=!(locked && route===j);route=j;elapsed=run?0:7.1;stamp=performance.now();status();draw();persist();
+  }));
+  motion.addEventListener("click",()=>{run=!run;stamp=performance.now();status();draw();persist()});
+
+  function tick(now){if(root.closest("section").hidden){requestAnimationFrame(tick);return}
+    if(run&&now-stamp>30){
+      elapsed+=Math.min(.12,(now-stamp)/1000);stamp=now;
+      if(elapsed>=seconds){elapsed=0;if(!locked){route=1-route;status()}}
+      draw();
+    }
+    requestAnimationFrame(tick);
+  }
+  restore(null);
+  layout();
+  new ResizeObserver(layout).observe(root);
+  new MutationObserver(layout).observe(document.documentElement,{attributes:true,attributeFilter:["class","style","data-theme"]});
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",layout);
+  requestAnimationFrame(tick);
+})();
+</script>
+</div>
+<div class="note"><div><b>AAS　原子吸收</b>熱能協助形成自由原子。外加光源提供激發所需的光子，沿光束方向測量透射光減弱多少。吸光度 A = log₁₀(I₀/I)。</div><div><b>AES　原子放射</b>火焰或電漿中的碰撞把能量傳給原子。原子回到較低能階時放出特徵光，儀器測放射強度。</div><div><b>AFS　原子螢光</b>原子先吸收外加光源的光，再發出螢光。從側面收光可減少直射光干擾。切換兩種波長可比較放光終點。</div></div>
+<p>圖中的 E₀ 是基態能量，g₀ 則表示該能階的統計權重。對總角動量為 J 的孤立原子能階，g = 2J + 1。鉈的基態 J = 1/2，因此 g₀ = 2。<a href="https://www.nist.gov/pml/atomic-spectroscopy-compendium-basic-ideas-notation-data-and-formulas/atomic-spectroscopy">NIST 能階與譜線說明</a></p>
+<div class="bottom"><a href="../index.html#40-01">對照三種儀器的收光方向 →</a><a class="download" href="atomic.gif" download>下載原子光譜 GIF</a></div></section>
+<section id="jablonski" hidden><div class="card"><div id="jab-molecular-emission">
+  <h3>分子吸光後的能量變化</h3>
+  <div class="text-small text-muted" style="margin:5px 0 8px">粗線為各電子態的最低振動能階　·　時間未按比例</div>
+  <canvas style="display:block;width:100%" role="img" aria-label="分子的單重態與三重態能階，以及吸光後可能發生的躍遷"></canvas>
+  <div class="viz-row" aria-live="polite" style="margin:5px 0 12px"><strong data-step></strong><span data-energy></span></div>
+  <div class="viz-controls">
+    <button class="btn btn-primary" type="button" data-play>暫停</button>
+    <button class="btn" type="button" aria-pressed="true" data-choice="0">λ₂ → 螢光</button>
+    <button class="btn" type="button" aria-pressed="false" data-choice="1">λ₁ → 螢光</button>
+    <button class="btn" type="button" aria-pressed="false" data-choice="2">磷光</button>
+    <button class="btn" type="button" aria-pressed="false" data-choice="3">不放光</button>
+    <button class="btn" type="button" aria-pressed="false" data-choice="4">共振螢光</button>
+  </div>
+</div>
+<script>
+(() => {
+  const root=document.getElementById("jab-molecular-emission");
+  const cv=root.querySelector("canvas"), ctx=cv.getContext("2d");
+  const play=root.querySelector("[data-play]"), choices=[...root.querySelectorAll("[data-choice]")];
+  const step=root.querySelector("[data-step]"), energy=root.querySelector("[data-energy]");
+  const routes=[
+    ["a2","r2","ic","r1","fl","rf"],
+    ["a1","r1","fl","rf"],
+    ["a1","r1","isc","rt","ps","rp"],
+    ["a1","r1","nr","rn"],
+    ["ar","fr"]
+  ];
+  const steps={
+    a2:[2,"吸收 λ₂","S₀ → S₂　光能進入分子","blue"],
+    a1:[2,"吸收 λ₁","S₀ → S₁　光能進入分子","blue"],
+    ar:[2.4,"吸收 λ′ᵣ","S₀ → S₁　兩端均為最低振動能階","blue"],
+    r2:[1.7,"振動鬆弛","S₂ 內　振動能轉為熱","heat"],
+    r1:[1.8,"振動鬆弛","S₁ 內　振動能轉為熱","heat"],
+    rt:[1.8,"振動鬆弛","T₁ 內　振動能轉為熱","heat"],
+    ic:[2,"內轉換 IC","S₂ → S₁　保持單重態，不放光","heat"],
+    isc:[2.4,"系間跨越 ISC","S₁ → T₁　自旋多重度改變，不放光","heat"],
+    fl:[2.3,"螢光 λ₃","S₁ → S₀　放出光子","green"],
+    fr:[2.8,"共振螢光 λᵣ","S₁ → S₀　放出與吸收時等能的光子","green"],
+    ps:[3,"磷光 λ₄","T₁ → S₀　自旋禁制，放光較慢","purple"],
+    nr:[2.8,"非輻射去活化","S₁ → S₀　能量轉給分子振動或周圍環境","heat"],
+    rf:[1.8,"振動鬆弛","S₀ 內　剩餘振動能轉為熱","heat"],
+    rp:[1.8,"振動鬆弛","S₀ 內　剩餘振動能轉為熱","heat"],
+    rn:[1.8,"振動鬆弛","S₀ 內　剩餘振動能轉為熱","heat"]
+  };
+  function duration(r){return routes[r].reduce((s,k)=>s+steps[k][0],0)+.65}
+  function stage(r,seconds){
+    const seq=routes[r];
+    for(let j=0;j<seq.length;j++){
+      const id=seq[j], len=steps[id][0];
+      if(seconds<len||j===seq.length-1){
+        const q=Math.max(0,Math.min(1,(seconds/len-.1)/.72));
+        return {id,j,p:q*q*(3-2*q)};
+      }
+      seconds-=len;
+    }
+  }
+  function geometry(w){
+    const d=Math.max(14,Math.min(18,w*.023)), s2=34+5*d,s1=s2+3*d,t1=s1+2*d;
+    const ground=t1+4*d+Math.max(117,Math.min(166,w*.205));
+    return {d,s2,s1,t1,ground,h:Math.ceil(ground+39)};
+  }
+  function draw(c,w,route,time,C,full=false){
+    const {d,s2,s1,t1,ground:g,h}=geometry(w);
+    const sm=w<550, tiny=w<400, fs=sm?12:Math.max(13.5,Math.min(16,w/50+1));
+    const margin=tiny?29:43, end=w-10, span=end-margin, X=k=>margin+span*k;
+    const s=stage(route,time), list=routes[route];
+    const {ink,muted,paper,blue,green,heat,purple,rule}=C;
+    c.save();c.fillStyle=paper;c.fillRect(0,0,w,h);
+    function txt(str,x,y,size=fs,color=ink,weight=500,align="center",max=w-4){
+      c.font=weight+" "+size+'px "Helvetica Neue", Arial, "PingFang TC", "Heiti TC", sans-serif';
+      c.fillStyle=color;c.textAlign=align;c.textBaseline="middle";c.fillText(str,x,y,max);
+    }
+    function curve(pts,col,lw=1,pattern=[]){
+      c.beginPath();c.strokeStyle=col;c.lineWidth=lw;c.setLineDash(pattern);c.lineJoin="round";c.lineCap="round";
+      pts.forEach(([x,y],j)=>j?c.lineTo(x,y):c.moveTo(x,y));c.stroke();c.setLineDash([]);
+    }
+    function dot(x,y,r,col,op){c.save();c.globalAlpha=op;c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();c.restore()}
+    function band(a,b,y,count,label,headerY,limit){
+      for(let j=0;j<=count;j++)curve([[X(a),y-j*d],[X(b),y-j*d]],j?rule:ink,j?1.15:3.3);
+      txt(label,X((a+b)/2),headerY,fs+1,ink,600,"center",span*limit);
+    }
+    const ax=tiny?11:16;
+    curve([[ax,g-19],[ax,48]],muted,1.25);
+    curve([[ax-4,56],[ax,47],[ax+4,56]],muted,1.25);
+    txt("能",ax,15,fs-1,muted);txt("量",ax,31,fs-1,muted);
+    band(0,.19,s2,5,sm?"S₂ 單重態":"S₂ 第二單重激發態",15,sm?.235:.215);
+    band(.302,.64,s1,5,sm?"S₁ 單重態":"S₁ 第一單重激發態",s1-5*d-18,.335);
+    band(.766,1,t1,4,sm?"T₁ 三重態":"T₁ 最低三重激發態",t1-4*d-19,.25);
+    for(let j=0;j<5;j++)curve([[X(0),g-j*d],[X(1),g-j*d]],j?rule:ink,j?1.15:3.4);
+    txt("S₀",margin-5,g,fs+1,ink,600,"right");
+    txt(tiny?"基態":"單重基態",X(.71),g+21,fs,ink,600,"center",span*.23);
+    if(!sm){
+      txt("v = 0",end-3,g+21,fs-2,muted,500,"right");
+      txt("振動鬆弛",X(.516),s2-d/2,fs-2,full||list.includes("r1")?heat:muted,500,"center",span*.158);
+    }
+    const coord={
+      a2:[.052,g,.052,s2-4*d],r2:[.052,s2-4*d,.184,s2,4],ic:[.19,s2,.302,s2,3],
+      a1:[.322,g,.322,s1-3*d],r1:[.322,s1-3*d,.441,s1,3],
+      ar:[.397,g,.397,s1],fr:[.462,s1,.462,g],fl:[.532,s1,.532,g-2*d],rf:[.532,g-2*d,.59,g,2],
+      nr:[.621,s1,.621,g-4*d,5],rn:[.621,g-4*d,.7,g,4],
+      isc:[.64,s1,.766,s1,3],rt:[.77,s1,.84,t1,2],
+      ps:[.899,t1,.899,g-2*d],rp:[.899,g-2*d,.962,g,2],
+      nt:[.784,t1,.784,g-4*d,5]
+    };
+    const lines=Object.keys(coord);
+    function paint(id){
+      const [xa,ya,xb,yb,waves]=coord[id],x0=X(xa),x1=X(xb),dx=x1-x0,dy=yb-ya;
+      const length=Math.hypot(dx,dy),ux=dx/length,uy=dy/length;
+      const k=list.indexOf(id),active=full||k>=0,now=!full&&id===s.id;
+      const color=C[steps[id]?.[3]||"heat"];
+      const width=full?2.25:now?3.2:active?2.45:1.4;
+      const head=Math.min(sm?6.7:8.5,length*.24);
+      function at(p){
+        const amp=waves?(id==="nr"||id==="nt"?(sm?5:8):Math.min(3.2,length/(waves*6))):0;
+        const z=amp*Math.sin(2*Math.PI*(waves||0)*p);
+        return [x0+dx*p-uy*z,ya+dy*p+ux*z];
+      }
+      function trace(progress,opacity,lw){
+        c.save();c.globalAlpha=opacity;
+        const n=Math.max(2,Math.ceil(length*progress));
+        const pts=[];
+        for(let j=0;j<=n;j++)pts.push(at(j/n*Math.min(1-head*.74/length,progress)));
+        curve(pts,color,lw,id==="ps"?[7,5]:[]);
+        if(progress>=1){
+          const half=head*.52;
+          c.fillStyle=color;c.beginPath();
+          c.moveTo(x1-ux*1.5,yb-uy*1.5);
+          c.lineTo(x1-ux*(head+1)-uy*half,yb-uy*(head+1)+ux*half);
+          c.lineTo(x1-ux*(head+1)+uy*half,yb-uy*(head+1)-ux*half);c.closePath();c.fill();
+        }
+        c.restore();
+      }
+      if(full){trace(1,1,width);return}
+      trace(1,!active ? .17 : k<s.j ? .93 : .42,width);
+      if(now){
+        if(s.p>0)trace(s.p,1,width);
+        const [x,y]=at(s.p);
+        dot(x,y,10.5+Math.sin(time*6),color,.17);dot(x,y,5.6,paper,1);dot(x,y,4.2,color,1);
+      }
+    }
+    lines.filter(id=>id!==s.id).forEach(paint);paint(s.id);
+    const tag=(txt1,position,yy,ref,col,limit)=>{
+      const hot=full||ref.some(i=>list.includes(i));
+      txt(txt1,X(position),yy,sm?11.6:fs-.5,hot?col:muted,hot?600:500,"center",limit*span);
+    };
+    tag(sm?"IC":"內轉換",.246,s2-16,["ic"],heat,.103);
+    tag(sm?"ISC":"系間跨越",.702,s1-17,["isc"],heat,.12);
+    const mid=(t1+g-4*d)/2;
+    tag(sm?"吸光":"吸收",.167,mid-10,["a1","a2","ar"],blue,.17);
+    if(!sm)tag("光子",.167,mid+13,["a1","a2","ar"],blue,.17);
+    const key=[[.052,"λ₂","a2",blue],[.322,"λ₁","a1",blue],[.397,"λ′ᵣ","ar",blue],[.462,"λᵣ","fr",green],[.532,"λ₃","fl",green],[.899,"λ₄","ps",purple]];
+    key.forEach(([u,name,id,col])=>txt(name,X(u),g+21,sm?13:fs+1,full||list.includes(id)?col:muted,600,"center",span*.063));
+    const between=(words,u,ids,col)=>{
+      const color=full||ids.some(q=>list.includes(q))?col:muted;
+      const size=Math.min(sm?12:fs,span*.05);
+      [...words].forEach((ch,j)=>txt(ch,X(u),mid+(j-(words.length-1)/2)*(size+4),size,color,600));
+    };
+    between("螢光",.499,["fl","fr"],green);
+    between("非輻射",.702,["nr"],heat);
+    between("磷光",.845,["ps"],purple);
+    c.restore();
+    return s;
+  }
+  function palette(){
+    const probe=document.createElement("span");root.appendChild(probe);
+    function val(str){probe.style.color=str;return getComputedStyle(probe).color}
+    const p={paper:val("var(--background)"),ink:val("var(--foreground)"),
+      muted:val("var(--muted-foreground)"),rule:val("color-mix(in srgb,var(--foreground) 42%,var(--background))")};
+    for(const [name,n,m] of [["blue",1,71],["heat",2,65],["green",6,63],["purple",5,80]]){
+      p[name]=val("color-mix(in srgb,var(--viz-series-"+n+") "+m+"%,var(--foreground))");
+    }
+    probe.remove();return p;
+  }
+  let width=0,colors,which=0,clock=0,last=performance.now(),prev="",playing=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!playing)clock=duration(0)-.1;
+  function refresh(){
+    if(!width)return;
+    const state=draw(ctx,width,which,clock,colors);
+    if(prev!==which+state.id){
+      const [,name,message,hue]=steps[state.id];
+      step.textContent=name;step.style.color=colors[hue];energy.textContent=message;
+      cv.setAttribute("aria-label",choices[which].textContent+"。"+name+"，"+message+"。粗線為最低振動能階，波浪箭頭為非輻射過程。");
+      prev=which+state.id;
+    }
+  }
+  function sync(){
+    play.textContent=playing?"暫停":"播放";
+    choices.forEach((el,i)=>el.setAttribute("aria-pressed",String(i===which)));
+    last=performance.now();refresh();
+  }
+  function layout(){
+    width=Math.round(cv.getBoundingClientRect().width);if(!width)return;
+    const {h}=geometry(width),dpr=Math.min(3,window.devicePixelRatio||1);
+    cv.style.height=h+"px";cv.width=Math.round(width*dpr);cv.height=Math.round(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);colors=palette();prev="";refresh();
+  }
+  function save(){}
+  function restore(state){
+    const v=state?.privateContent;
+    if(v&&Number.isInteger(v.which)&&routes[v.which]&&typeof v.playing==="boolean"){
+      which=v.which;playing=v.playing;clock=Number.isFinite(v.clock)&&v.clock>=0&&v.clock<duration(which)?v.clock:0;
+    }
+    sync();
+  }
+  choices.forEach((el,j)=>el.addEventListener("click",()=>{which=j;clock=0;playing=true;sync();save()}));
+  play.addEventListener("click",()=>{playing=!playing;if(playing&&clock>=duration(which)-.7)clock=0;sync();save()});
+  function tick(now){if(root.closest("section").hidden){requestAnimationFrame(tick);return}
+    if(playing&&now-last>32){
+      clock+=Math.min((now-last)/1000,.12);last=now;
+      if(clock>=duration(which)){which=(which+1)%routes.length;clock=0;sync()}
+      else refresh();
+    }
+    requestAnimationFrame(tick);
+  }
+
+  restore(null);
+  layout();
+  new ResizeObserver(layout).observe(root);
+  new MutationObserver(layout).observe(document.documentElement,{attributes:true,attributeFilter:["class","style","data-theme"]});
+  matchMedia("(prefers-color-scheme:dark)").addEventListener("change",layout);
+  requestAnimationFrame(tick);
+})();
+</script>
+</div>
+<div class="note"><div><b>吸光與鬆弛</b>分子吸光後可到達 S₁ 或 S₂ 的不同振動能階。振動鬆弛在同一電子態內進行。內轉換則在相同自旋多重度的不同電子態之間進行。</div>
+<div><b>螢光　S₁ → S₀</b>通常先損失部分振動能才放光，所以螢光波長往往比激發波長長。選取共振螢光可看見吸收與放光能量相同的特例。</div>
+<div><b>磷光　T₁ → S₀</b>分子先經系間跨越進入三重態，再放光回單重基態。這個躍遷受自旋選擇定則限制，通常較慢，可在停止激發後延遲收光。</div></div>
+<div class="bottom"><a href="../index.html#43-01">比較吸收、螢光、磷光和化學發光 →</a><a class="download" href="jablonski.gif" download>下載分子光譜 GIF</a></div></section>
+<footer>依第 8、9、10、15 章的能階及放光原理整理。動畫中的移動光點標示躍遷進度，時間與粒子運動皆為示意。能量收支為近似值。　<a href="../guide.pdf">儀器圖解講義 PDF</a></footer>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),vid=document.querySelector('video'),links=[...document.querySelectorAll('nav a')],panels=[...document.querySelectorAll('section')];
+function openTab(){
+ const active=panels.find(x=>x.id===location.hash.slice(1))||panels[0];
+ panels.forEach(el=>el.hidden=el!==active);
+ links.forEach(a=>{let on=a.hash==='#'+active.id;a.classList.toggle('active',on);if(on){a.setAttribute('aria-current','page');document.title=a.textContent+'｜光譜能階圖解'}else a.removeAttribute('aria-current')});
+ if(active.id==='spin'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)vid.play().catch(()=>{});else vid.pause();
+ window.scrollTo(0,0)
+}
+window.addEventListener('hashchange',openTab);openTab();
+const buttons=[...document.querySelectorAll('#states button')];
+buttons.forEach(b=>b.onclick=()=>{vid.pause();vid.currentTime=+b.dataset.time});
+function mark(){let t=vid.currentTime,i=t<4?0:t<8?1:t<13?2:t<18?3:4;buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)))}
+vid.ontimeupdate=mark;mark();
+let branch=0,stage=0,elapsed=0,running=!matchMedia('(prefers-reduced-motion: reduce)').matches,stamp=0,locked=false;
+const labels=['基態吸光','共振放光','非共振放光','碰撞散熱'];
+const notes=['吸收 377.6 nm 光子，從基態升至 7²S₁/₂。','直接回到基態，放出 377.6 nm 光子。','先到中間激發態，只放出 535.0 nm 光子。','剩餘的能量經碰撞轉給周圍粒子，原子回到基態。'];
+function paint(){
+ const k=stage===0?0:stage===1?branch+1:3;
+ $('res').style.display=branch?'none':'block';$('non').style.display=branch?'block':'none';$('nr').style.display=branch?'block':'none';
+ ['abs','res','non','nr'].forEach((id,i)=>$(id).style.opacity=i===k?'1':'.31');
+ $('run').textContent=running?'暫停':'播放';$('phase').textContent=labels[k];$('story').textContent=notes[k];
+ $('out').textContent=branch?'放光　2.317 eV':'放光　3.283 eV';
+ $('loss').textContent=branch?'非輻射　0.966 eV':'非輻射　0 eV';
+ $('bar').setAttribute('width',branch?143:203);$('waste').setAttribute('width',branch?60:0);
+ document.querySelectorAll('[data-branch]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===branch)));
+ $('exc').setAttribute('fill',['#205cc3','#007b60','#007b60','#b84d12'][k]);move()
+}
+function move(){const k=stage===0?0:stage===1?branch+1:3,path=$(['abs','res','non','nr'][k]).querySelector('path'),q=Math.min(1,elapsed/2.25),pt=path.getPointAtLength(path.getTotalLength()*q*q*(3-2*q));$('exc').setAttribute('cx',pt.x);$('exc').setAttribute('cy',pt.y)}
+function advance(){stage++;elapsed=0;if(stage>1+branch){stage=0;if(!locked)branch=1-branch}paint()}
+$('next').onclick=()=>{running=false;advance();elapsed=2.25;move()};
+$('run').onclick=()=>{running=!running;if(running&&elapsed>=2.25)elapsed=0;paint()};
+document.querySelectorAll('[data-branch]').forEach((b,i)=>b.onclick=()=>{branch=i;locked=true;stage=1;elapsed=0;running=true;paint()});
+function tick(t){if(running&&!$('resonance').hidden){elapsed+=Math.min(.1,(t-stamp)/1000);if(elapsed>3.3)advance();else move()}stamp=t;requestAnimationFrame(tick)}
+paint();requestAnimationFrame(tick)
+})();
+
+</script></body></html>
